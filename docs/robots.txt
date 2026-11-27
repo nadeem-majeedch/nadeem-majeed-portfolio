@@ -1,0 +1,6 @@
+# Dr. Muhammad Nadeem Majeed — professional portfolio
+User-agent: *
+Allow: /
+Disallow: /embed/
+
+Sitemap: https://nadeem-majeedch.github.io/nadeem-majeed-portfolio/sitemap.xml

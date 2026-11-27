@@ -1,0 +1,32 @@
+# Build inputs that live outside this folder (parent: the five JSON files and
+# the original CV) are never part of the repository.
+
+# The CV PDF carries a permanent home address and a mobile number. It is not
+# published unless content/site.mjs sets PUBLISH.cv = true, and even then it
+# must be committed deliberately with: git add -f assets/Nadeem-Majeed-CV.pdf
+assets/Nadeem-Majeed-CV.pdf
+
+# The deployment package in docs/ IS committed, because GitHub Pages serves it
+# from the main branch. Rebuild it with: node build.mjs && node package.mjs
+#
+# The root-level build output is a by-product of the same command and is not
+# tracked: docs/ is the single published copy, so there is no second version to
+# keep in step.
+/*.html
+/academic/
+/embed/
+/sitemap.xml
+/robots.txt
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+*.bak
+.idea/
+.vscode/
+
+# Dependency folders, if any are ever added
+node_modules/
