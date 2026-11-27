@@ -16,7 +16,7 @@ import { dirname, join, resolve, relative } from 'node:path';
 
 import { blocks as renderBlocks, makeLink, esc } from './lib/blocks.mjs';
 import { gsitesDoc } from './lib/gsites.mjs';
-import { SITE, NAV, ACADEMIC_NAV, FOOTER_GROUPS, PORTRAIT } from './content/site.mjs';
+import { SITE, NAV, ACADEMIC_NAV, FOOTER_GROUPS, PORTRAIT, LOGOS } from './content/site.mjs';
 import mainPages from './content/main.mjs';
 import academicPages from './content/academic.mjs';
 import researchPages from './content/research.mjs';
@@ -72,7 +72,7 @@ function footerHTML(prefix) {
 
   return `<footer class="site-footer">
   <div class="shell footer-inner">
-    <div>
+    <div class="footer-brand">
       <p class="footer-name">${esc(SITE.fullName)}</p>
       <p class="footer-role">${esc(SITE.role)} · ${esc(SITE.affiliation)}</p>
     </div>
@@ -83,9 +83,14 @@ function footerHTML(prefix) {
     <div class="footer-sitemap">
         ${groups}
     </div>
+    <div class="footer-affil">
+      <img src="${prefix}${LOGOS.punjab.src}" alt="${esc(LOGOS.punjab.alt)}" width="${LOGOS.punjab.width}" height="${LOGOS.punjab.height}" loading="lazy">
+      <span>University of the Punjab · Faculty of Computing &amp; Information Technology</span>
+      <img src="${prefix}${LOGOS.pucit.src}" alt="${esc(LOGOS.pucit.alt)}" width="${LOGOS.pucit.width}" height="${LOGOS.pucit.height}" loading="lazy">
+    </div>
     <div class="footer-legal">
       <p>© 2026 Muhammad Nadeem Majeed. Text and structure may be quoted with attribution.</p>
-      <p>Source: CV dated 19 January 2026, verified against public academic profiles.</p>
+      <p>Institutional marks are the property of their respective universities and indicate affiliation only.</p>
     </div>
   </div>
 </footer>`;
@@ -104,7 +109,8 @@ function jsonld(page) {
       department: 'Department of Data Science, Faculty of Computing & Information Technology'
     },
     url: SITE.baseUrl,
-    sameAs: [SITE.linkedin, SITE.github, SITE.scholar]
+    image: SITE.baseUrl + PORTRAIT.jpg,
+    sameAs: [SITE.linkedin, SITE.github, SITE.scholar, SITE.credly]
   };
 
   const graph = [
@@ -171,13 +177,16 @@ function shell(page, ctx) {
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${canonical(page)}">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE.baseUrl}${PORTRAIT.jpg}">
+<meta property="og:image:alt" content="${esc(PORTRAIT.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE.baseUrl}${PORTRAIT.jpg}">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}assets/styles.css">
 <link rel="stylesheet" href="${prefix}assets/multipage.css">
 <script type="application/ld+json">

@@ -1,7 +1,8 @@
 /* ==========================================================================
    content/academic.mjs — Academic Profile overview and its six sub-pages.
    ========================================================================== */
-import { ACADEMIC_NAV } from './site.mjs';
+import { ACADEMIC_NAV, LOGOS } from './site.mjs';
+import { CREDLY_BADGES, CREDLY_PROFILE } from './credly.mjs';
 
 export default function pages(DATA) {
   const P = DATA.profile;
@@ -127,6 +128,31 @@ export default function pages(DATA) {
               { k: 'Supervision status', v: 'HEC Approved Supervisor — PhD / MPhil / MS' },
               { k: 'Engineering registration', v: 'Pakistan Engineering Council — PEC # COMP/21345' }
             ]
+          },
+          {
+            k: 'affiliation',
+            items: [
+              {
+                logo: LOGOS.punjab.src,
+                alt: LOGOS.punjab.alt,
+                width: LOGOS.punjab.width,
+                height: LOGOS.punjab.height,
+                role: 'Institution',
+                name: 'University of the Punjab',
+                body: 'Established 1882, Lahore. Associate Professor in the Department of Data Science since September 2020.'
+              },
+              {
+                logo: LOGOS.pucit.src,
+                alt: LOGOS.pucit.alt,
+                plate: LOGOS.pucit.plate,
+                width: LOGOS.pucit.width,
+                height: LOGOS.pucit.height,
+                role: 'Faculty & department',
+                name: 'PUCIT — Faculty of Computing & Information Technology',
+                body: 'The computing faculty of the University of the Punjab, where the Department of Data Science sits.'
+              }
+            ],
+            note: 'Institutional marks indicate affiliation only and are reproduced from the official university websites.'
           }
         ]
       },
@@ -245,6 +271,29 @@ export default function pages(DATA) {
         ]
       },
       {
+        k: 'section',
+        tone: 'tint',
+        eyebrow: 'Current appointment',
+        h2: 'Where the qualifications are now applied.',
+        blocks: [
+          {
+            k: 'affiliation',
+            items: [
+              {
+                logo: LOGOS.punjab.src,
+                alt: LOGOS.punjab.alt,
+                width: LOGOS.punjab.width,
+                height: LOGOS.punjab.height,
+                role: 'Institution',
+                name: 'University of the Punjab',
+                body: 'Associate Professor, Department of Data Science, Faculty of Computing & Information Technology — since September 2020.'
+              }
+            ],
+            note: 'Degrees were awarded by UET Taxila and Hamdard University; the institutional mark shown here indicates the current appointment only.'
+          }
+        ]
+      },
+      {
         k: 'pager',
         prev: { href: 'academic.html', label: 'Academic profile' },
         next: { href: 'academic/experience.html', label: 'Professional experience' }
@@ -293,6 +342,31 @@ export default function pages(DATA) {
               current: a.current,
               points: a.responsibilities
             }))
+          },
+          {
+            k: 'affiliation',
+            items: [
+              {
+                logo: LOGOS.punjab.src,
+                alt: LOGOS.punjab.alt,
+                width: LOGOS.punjab.width,
+                height: LOGOS.punjab.height,
+                role: 'Current appointment',
+                name: 'University of the Punjab',
+                body: 'Associate Professor, Department of Data Science — September 2020 to present.'
+              },
+              {
+                logo: LOGOS.pucit.src,
+                alt: LOGOS.pucit.alt,
+                plate: LOGOS.pucit.plate,
+                width: LOGOS.pucit.width,
+                height: LOGOS.pucit.height,
+                role: 'Departmental affiliation',
+                name: 'PUCIT — Faculty of Computing & Information Technology',
+                body: 'Punjab University College of Information Technology, Lahore.'
+              }
+            ],
+            note: 'Institutional marks indicate affiliation only. The five teaching institutions listed above include UET Taxila, NUST SEECS and Arid Agriculture University.'
           }
         ]
       },
@@ -614,24 +688,41 @@ export default function pages(DATA) {
   const certifications = sub(
     'certifications',
     'academic/certifications.html',
-    'Certifications & Achievements — PMP, PRINCE2 Agile, PSM, CCNA and JNCIA',
-    'Professional certifications and registrations held by Dr. Muhammad Nadeem Majeed: PMP, PRINCE2 Agile Practitioner, Professional Scrum Master, Lean Six Sigma Green Belt, ITIL, CCNA, JNCIA, Pakistan Engineering Council registration and HEC approved supervisor status.',
+    'Certifications & Credentials — verified Credly badges, PMP, PRINCE2 Agile, PSM, ITIL, CCNA and JNCIA',
+    'Verified digital credentials of Dr. Muhammad Nadeem Majeed: 23 Credly badges from PMI, PeopleCert, Scrum.org and Coursera, plus PMP, PRINCE2 Agile, Professional Scrum Master, Lean Six Sigma, ITIL, CCNA, JNCIA, PEC registration and HEC approved supervisor status.',
     [
       {
         k: 'pageHero',
         eyebrow: 'Academic profile · Credentials',
         title: 'Certifications & professional development.',
         lede:
-          'Project management, service management, networking and continuous technical development — the reason programme coordination and technical delivery are described in the same breath.',
+          'Verified digital badges, professional certifications, statutory registration and continuous technical development — the reason programme coordination and technical delivery are described in the same breath.',
         breadcrumb: [
           { label: 'Home', href: 'index.html' },
           { label: 'Academic Profile', href: 'academic.html' },
           { label: 'Certifications' }
         ],
         facts: [
+          { v: '23', k: 'Verified Credly badges' },
           { v: '7', k: 'Professional certifications' },
-          { v: '2', k: 'Registrations' },
-          { v: '7', k: 'Institutional training programmes' }
+          { v: '2', k: 'Statutory registrations' }
+        ]
+      },
+      {
+        k: 'section',
+        tone: 'tint',
+        eyebrow: 'Verified digital credentials',
+        h2: 'Badges issued, hosted and verified by the awarding organisation.',
+        lede:
+          'Every credential below is a public badge on Credly. The artwork is the issuer\u2019s own; the dates and skills are taken from the badge record; the verification link opens the credential at its source rather than on this site.',
+        blocks: [
+          {
+            k: 'badges',
+            items: CREDLY_BADGES,
+            profileUrl: CREDLY_PROFILE,
+            introHtml:
+              '<strong>23 public badges</strong> from the Project Management Institute, PeopleCert, Scrum.org and Coursera. Badges whose validity window has closed keep their recorded expiry date rather than being removed.'
+          }
         ]
       },
       {

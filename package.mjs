@@ -17,12 +17,31 @@ import { PUBLISH, BASE_URL } from './content/site.mjs';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'docs');
 
-if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
+// Clear the contents rather than the directory itself: on Windows the folder
+// can be held open by a shell or editor, and removing it would fail with EPERM
+// while removing its children succeeds.
+if (existsSync(OUT)) {
+  for (const entry of readdirSync(OUT)) rmSync(join(OUT, entry), { recursive: true, force: true });
+}
 mkdirSync(OUT, { recursive: true });
 
 const pagesRoot = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 const pagesAcademic = readdirSync(join(ROOT, 'academic')).filter((f) => f.endsWith('.html'));
 const pagesEmbed = readdirSync(join(ROOT, 'embed')).filter((f) => f.endsWith('.html'));
+
+// Every file under assets/ is published — stylesheets, scripts, the portrait,
+// institutional marks and badge artwork — except the CV when its gate is shut.
+function walk(dir, base = '') {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? walk(join(dir, e.name), join(base, e.name))
+      : [join(base, e.name)]
+  );
+}
+
+const assetFiles = walk(join(ROOT, 'assets'))
+  .filter((f) => PUBLISH.cv || !f.endsWith('Nadeem-Majeed-CV.pdf'))
+  .map((f) => [join('assets', f), join('assets', f)]);
 
 const copies = [
   ...pagesRoot.map((f) => [f, f]),
@@ -30,13 +49,8 @@ const copies = [
   ...pagesEmbed.map((f) => [join('embed', f), join('embed', f)]),
   ['sitemap.xml', 'sitemap.xml'],
   ['robots.txt', 'robots.txt'],
-  ...['styles.css', 'multipage.css', 'site.js', 'favicon.svg', 'monogram.svg'].map((f) => [
-    join('assets', f),
-    join('assets', f)
-  ])
+  ...assetFiles
 ];
-
-if (PUBLISH.cv) copies.push([join('assets', 'Nadeem-Majeed-CV.pdf'), join('assets', 'Nadeem-Majeed-CV.pdf')]);
 
 let bytes = 0;
 const made = new Set();

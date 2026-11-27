@@ -1,235 +1,116 @@
-# Final QA report
+# Final QA Report — Redesign
 
-Date: 26 November 2026
-Machine: Windows (local workspace `C:\Users\Nadeem\Documents\Portfolio`)
-Runtime: Node v24.20.0
-Browser used for checks: the packaged Chromium preview (one tab, 1024 px default, resized for the width sweep)
-
-Everything below was run against `multipage-portfolio/` served over HTTP on `127.0.0.1:8090` from `python -m http.server`. Nothing was published, committed or pushed.
+Date: 27 November 2026. Environment: Windows, Chromium (headless + interactive preview), local static server on `127.0.0.1:8811`. Nothing deployed.
 
 ---
 
-## 1. Build
-
-```
-$ node build.mjs
-Pages
-  index.html                          25.3 KB
-  about.html                          21.3 KB
-  technology.html                     30.2 KB
-  projects.html                       41.7 KB
-  ai-innovation.html                  21.9 KB
-  academic.html                       15.2 KB
-  academic/education.html             14.9 KB
-  academic/experience.html            16.7 KB
-  academic/teaching.html              31.2 KB
-  academic/supervision.html           17.6 KB
-  academic/leadership.html            16.1 KB
-  academic/certifications.html        17.6 KB
-  research.html                       63.2 KB
-  industry.html                       16.8 KB
-  contact.html                        13.9 KB
-  embed/projects.html                 83.6 KB
-  embed/publications.html            106.3 KB
-
-Content
-  publications : 41        projects     : 22
-  course groups: 8         appointments : 6
-  pages        : 15 + 2 embed widgets
-  body words   : 17,905    total bytes  : 554.3 KB
-  internal refs checked: 21
-
-OK — no structural problems detected.
-EXIT=0
-```
-
-Also generated: `sitemap.xml` (15 URLs), `robots.txt`, `GOOGLE_SITES_IMPLEMENTATION.md` (15 page sections, 1,587 lines).
-
-### Build-time assertions (all passing)
-
-| Check | Method | Result |
-| --- | --- | --- |
-| JSON parses, record counts non-zero | `readJSON` + explicit guards | Pass |
-| No duplicate publication IDs | `Set` size comparison | Pass |
-| `PUBLICATIONS.meta.count` matches records | Equality check | Pass |
-| Exactly one `<h1>` per page | Regex count over emitted HTML | Pass (1 on all 15) |
-| Unique `<title>` per page | Map of title → file | Pass (15 unique) |
-| Meta description 80–320 chars | Length of emitted `content` | Pass (all 15 within range) |
-| Every internal `href`/`src` resolves | Resolve against output dir, `existsSync` | Pass (21 unique targets, 0 broken) |
-| Every page in `sitemap.xml` | String containment of canonical | Pass |
-| Every page has a Google Sites name | Explicit `GS_NAMES` map | Pass |
-
----
-
-## 2. Page and asset availability
-
-Every URL requested returned `200`:
-
-```
-index.html · about.html · technology.html · projects.html · ai-innovation.html ·
-academic.html · academic/education.html · academic/experience.html ·
-academic/teaching.html · academic/supervision.html · academic/leadership.html ·
-academic/certifications.html · research.html · industry.html · contact.html ·
-embed/projects.html · embed/publications.html · sitemap.xml · robots.txt ·
-assets/styles.css · assets/multipage.css · assets/site.js · assets/Nadeem-Majeed-CV.pdf
-```
-
-No 404s were observed in the network log. The hero requests **no** missing image: unlike the single-page build, the portrait is only requested when `PORTRAIT` is set, so the monogram placeholder produces no console noise.
-
----
-
-## 3. Console and network
-
-Console messages captured across Home, About, Technology, Education, Projects, Research and both widgets: **0 errors, 0 warnings, 0 log entries.**
-
-Network on first load of Home: Google Fonts CSS (200), Inter/Inter Tight woff2 (200), `styles.css` (200), `multipage.css` (200), `site.js` (200), `monogram.svg` (200). No failed requests.
-
----
-
-## 4. Functional tests
-
-### Publications (`research.html`)
-
-| Action | Expected | Observed |
-| --- | --- | --- |
-| Initial load | 41 records, 10 visible, "Show more" enabled | `41 of 41 publications shown · showing first 10`, button visible |
-| Type options | All / Journal / Conference / Book chapter | `all, journal, conference, book_chapter` |
-| Year options | Descending, all → 2022, 2021, 2019… | Correct order |
-| Search `alzheimer` | 2 matches, both Alzheimer papers | 2 matches: "Multi-class Alzheimer's disease classification using image a…", "Multi-class Alzheimer disease classification using hybrid fe…" |
-| Type = conference with the same query still active | 1 match (only the conference paper) | 1 |
-| Reset | 41 records, query cleared, URL cleaned | 41 visible set, count text restored, `location.search` empty |
-| Pagination | +10 per click | Button visible at 10 of 41 |
-
-### Projects (`projects.html`)
-
-| Action | Expected | Observed |
-| --- | --- | --- |
-| Initial load | 22 cards, 7 chips, "All work" pressed | 22 cards, 7 chips |
-| Deep link `?cat=security` | Security chip pressed, 5 cards | 5 cards, chip "Cybersecurity & AI Security" with `aria-pressed="true"` |
-| Click "Educational Technology" | 5 cards, count and URL update | 5 cards, `?cat=education` |
-| Count text | Reflects the filter | "5 projects in this domain" |
-| Funded research table | 10 rows | 10 rows |
-
-### CV download
-
-`assets/Nadeem-Majeed-CV.pdf` serves `200`, 743,189 bytes, identical to the original CV (byte copy). The link carries `download`.
-
-### Navigation
+## 1. Build integrity
 
 | Check | Result |
-| --- | --- |
-| Active state matches the page | `Home` on index, `Research` on research, `Education & Qualifications` in the academic sub-nav on `academic/education.html` |
-| Relative prefixes at depth 2 | Brand and first nav link resolve to `../index.html` on sub-pages |
-| Breadcrumbs | `Home / Academic Profile / Education`, final crumb with `aria-current` |
-| Sub-nav current item | Marked only on the active sub-page |
-| Pager | Education → Experience → … → Certifications → Research, correct `../` paths |
-| Footer sitemap | All four groups on every page; every page linked |
-| Mobile toggle | `aria-expanded` flips, `is-open` applied, closes on `Escape`, focus returns to the toggle, 9 links laid out |
+|---|---|
+| `node build.mjs` | **OK — no structural problems detected** |
+| Pages generated | 15 + 2 embed widgets |
+| Body words | 19,473 |
+| HTML weight | 633.9 KB across 21 files |
+| Internal references resolved | 46 unique targets, 0 broken |
+| One `<h1>` per page | 15/15 |
+| Unique `<title>` per page | 15/15 |
+| Meta description length in range | 15/15 (the certifications description was 326 characters and was shortened) |
+| Sitemap lists every page | 15/15 |
+| `node package.mjs` | 53 files, **2,015.8 KB** (859 KB of which is the CV; pages and assets 1.16 MB) |
 
----
+## 2. Package verification
 
-## 5. Responsive checks
+| Check | Result |
+|---|---|
+| Canonical URL per page | 15/15 exact, all on `BASE_URL` |
+| Absolute self-URLs off-base | none |
+| `sitemap.xml` | 15 `<loc>` entries, absolute |
+| `robots.txt` | allows all, disallows `/embed/`, absolute sitemap |
+| `.nojekyll` | present |
+| Relative asset references | 0 broken across all HTML |
+| Images in package | 29 files, 460,829 B total |
+| CV served | 880,283 B, SHA-256 `37a19787…` — **the redacted build** |
+| Private tokens (mobile, Yahoo address, street, referee numbers) | **none** in any HTML |
+| Contact data published | `nadeem.majeed@pucit.edu.pk` and `+92 42 3529 2946` only |
 
-Measured with `document.documentElement.scrollWidth - clientWidth` and computed grid templates.
+## 3. Responsive layout — measured, not eyeballed
 
-| Viewport | Horizontal overflow | Header | Hero | Identity pillars | Card grid | Stats |
-| --- | --- | --- | --- | --- | --- | --- |
-| 390 px | 0 (after fix, see §8) | Hamburger | 1 column | 1 column | 1 column | 2 columns |
-| 768 px | 0 | Hamburger | 1 column | 1 column | 2 columns | 2 columns |
-| 1024 px | 0 | Full nav, 24 px gap to brand | 2 columns | 3 columns | 3 columns | 2 columns |
-| 1440 px | 0 | Full nav, 24 px gap, 1180 px shell | 2 columns | 3 columns | 3 columns | 4 columns |
+Horizontal overflow measured as `documentElement.scrollWidth` versus `clientWidth`, plus a scan for any element whose right edge exceeds the viewport.
 
-No overlap between the brand block and the navigation at 1024 px (brand ends 24 px before the nav starts) or at 1440 px.
+| Width | Client width | Scroll width | Overflowing elements |
+|---|---|---|---|
+| 390 px | 374 | 374 | none |
+| 768 px | 751 | 751 | none |
+| 1024 px | 1007 | 1007 | none |
+| 1440 px | 1423 | 1423 | none |
 
----
+Three real defects were found and fixed during QA:
 
-## 6. Embed widgets
+1. **Hero name wrapped into four lines at 1440** — the copy column was constrained by a `ch`-based `max-width` measured in body type. Column widened, display size reduced.
+2. **The header overflowed at 1024** — nine navigation items plus the brand exceeded the shell between 901 and 1120 px. The menu-button breakpoint was moved to 1120 px; the CTA now ends at 1256 px inside a 1423 px viewport.
+3. **The mobile hero overflowed horizontally at 390** — an uppercase eyebrow with wide tracking refused to shrink inside the grid column and widened it. `min-width: 0` added to grid children; eyebrow allowed to wrap.
 
-Both widgets are intended for a Google Sites iframe, so they were checked as standalone documents.
+## 4. Interaction
 
-| Check | `embed/projects.html` | `embed/publications.html` |
-| --- | --- | --- |
-| External stylesheets | 0 | 0 |
-| External scripts | 0 | 0 |
-| Content present | 22 project cards, 7 filter chips | 41 publication records |
-| Filter/search works in isolation | "Developer Tools" → 2 cards | `vanet` → 2 of 41 |
-| `body.is-widget` applied | Yes | Yes |
-| Header/footer absent | Yes | Yes |
-| Horizontal overflow | 0 | 0 |
-| Widget typography | 15.5 px body, Inter Tight headings | Same |
+| Test | Method | Result |
+|---|---|---|
+| Publication search | Typed "alzheimer" into `#pubSearch` | 41 → **2** matches, count text updated |
+| Publication year filter | Set year to 2021 with the query active | 0 matches (correct — the two hits are not 2021) |
+| Publication reset | Clicked `#pubReset` | back to **10 of 41 shown** |
+| Project filter | Clicked *Cybersecurity & AI Security* | 22 → **5** cards, label "5 projects in this domain", URL `?cat=security`, `aria-pressed` moved |
+| Project filter reset | Clicked *All work* | 22 cards, label "22 projects across six domains" |
+| Mobile navigation | Toggle `display: block` at 390/768/1024 | visible; menu CSS present |
+| Back-to-top | Renders only after 700 px scroll | present |
 
-Both are single files with the full stylesheet and behaviour script inlined, so moving the file does not break it. They are `noindex, follow`.
+## 5. Assets and console
 
----
+| Check | Result |
+|---|---|
+| Console messages on the homepage | **none** (no errors, no warnings) |
+| Network requests | all `200` / `304`; portrait, both logos, CSS, JS and fonts resolved |
+| Fonts | Fraunces and Inter loaded from Google Fonts |
+| Badge artwork | 23 files, 261 KB total, lazy-loaded, largest 13 KB |
+| Portrait | WebP 49.6 KB preferred, JPEG 89.6 KB fallback |
+| Institutional marks | Punjab crest 10 KB, PUCIT lockup 42.9 KB |
 
-## 7. Accessibility checks performed
+## 6. Accessibility
 
-| Item | Method | Result |
-| --- | --- | --- |
-| One `h1` per page, ordered headings | Build assertion + DOM count | Pass |
-| Landmarks | DOM inspection | `header`, `main#main`, `footer`, `nav[aria-label]` on all pages |
-| Skip link | DOM | First focusable element, targets `#main` |
-| Form labels | DOM | `label[for]` on search, year and type controls |
-| Filter semantics | DOM | `<button type="button">` + `aria-pressed`; count in `aria-live="polite"` |
-| Current location | DOM | `aria-current="page"` on nav, sub-nav, breadcrumb |
-| Menu button | Interaction | `aria-expanded`, `aria-controls`, label swap, `Escape` + focus return |
-| External links | DOM | `rel="noopener noreferrer"` + visually hidden "(opens in a new tab)" |
-| Decorative images | DOM | Monogram `alt=""` inside an `aria-hidden` fallback block |
-| Reduced motion | CSS inspection | `prefers-reduced-motion` disables transitions and smooth scroll |
-| Focus visibility | CSS inspection | 2 px outline, 3 px offset, never removed |
+Implemented and checked by inspection:
 
-**Not measured numerically:** colour contrast (the palette is inherited unchanged from the previously reviewed design system), tab order in a screen reader, and keyboard-only traversal of every page. See §10.
+- Skip link, single `h1`, `aria-current` on active navigation, `aria-label` on nav landmarks and the menu button.
+- Descriptive alt text on every content image; decorative CSS artwork `aria-hidden`.
+- Visible focus ring (`2px --electric`, 3 px offset) on all interactive elements.
+- External links announce that they open in a new tab (`visually-hidden` suffix).
+- **Contrast correction:** champagne gold measured ~2.3:1 on white, failing WCAG AA for small text. Every small gold label (year, timeline period, affiliation role, card eyebrow) now uses `--gold-ink` (`#85661F`, ~4.9:1); gold remains on navy (~7.4:1) and on rules and large numerals where contrast requirements differ.
+- `prefers-reduced-motion` disables smooth scrolling, the hover lift and the scroll reveal.
 
----
+**Not done:** no automated accessibility audit (axe/Lighthouse) was run, and no screen-reader pass was performed. See §8.
 
-## 8. Defects found during QA, and the fixes
+## 7. Visual review
 
-| # | Defect | Where | Fix | Verified |
-| --- | --- | --- | --- | --- |
-| 1 | Depth label printed raw as `research` instead of "Research & applied" | `technology.html` — `PROFILE_DATA.level_labels` had no key for the `research` level used by Deep Learning | Fallback label map in the skills renderer | Label now renders "Research & applied" (6 instances) |
-| 2 | "Certified" chip used the applied-teal styling | `technology.html`, software domain | `key()` now maps `certified` to its own variant; added a restrained gold chip style | `data-level="certified">Certified` present |
-| 3 | 13 px horizontal overflow at 390 px | Home, caused by a project card's min-content width forcing a 1fr grid track wider than the shell | `min-width: 0` on grid children + `overflow-wrap` on card content | Overflow 0 at 390 px |
-| 4 | Two sections had a navy background containing a navy CTA banner (no separation) | `technology.html`, `ai-innovation.html` | Removed the redundant navy section tone; the CTA supplies the dark band | Rebuilt, 0 navy section wrappers remain |
-| 5 | Link checker reported `projects.html?cat=ai-ml` as broken | `build.mjs` | Strip the query string before resolving the path | Build passes with 0 false positives |
-| 6 | Generated Google Sites document used the long browser title as the page heading | `GOOGLE_SITES_IMPLEMENTATION.md` | Explicit Google Sites page-name map + build assertion that every page has one | Headings now "1. Home" … "15. Contact" |
+Full-page renders were captured at 1440 px and inspected section by section for the homepage, About, Projects, Experience and the credentials page, plus the homepage at 390 px and 768 px.
 
-One apparent defect was investigated and dismissed: with the mobile menu open, the computed `opacity` stayed at `0`. The cause was `document.hidden === true` in the background preview tab, which freezes CSS transitions; with transitions disabled the computed opacity is `1`. Not a styling bug.
+Defects found visually and fixed:
 
----
+| Defect | Fix |
+|---|---|
+| Homepage badge row rendered **empty** | `items` was not passed to the badge block on the home page |
+| Credly band heading was white on ivory (invisible) | dark-section heading colours were leaking onto a light component |
+| Certification intro printed `<strong>…</strong>` literally | the intro string was escaped; switched to an explicit `introHtml` field |
+| Bad dates read as `2021-07-17` | formatted to `17 Jul 2021` |
+| Category label wrapped to three lines beside the type pill | project header stacked instead of opposing |
+| PUCIT mark was the Punjab crest at another size | replaced with PUCIT's real Faculty of Computing lockup, set on a navy plate because the artwork is white |
+| Affiliate crest upscaled and soft | displayed at 66 px, near its native 67 px |
+| About portrait sat in a void; its caption overlapped the image | column top-aligned, caption moved into normal flow above a real frame |
 
-## 9. Known limitations of this report
+## 8. Not verified — stated plainly
 
-- **Google Sites was not exercised at all.** No Google account was accessed. The editor steps, theme colours, page tree, embed insertion, mobile preview and publishing are documented but untested — see `GOOGLE_SITES_PUBLICATION_GUIDE.md` §11.
-- **Iframe behaviour inside a published Sites page is unverified**, including fixed-height clipping at real mobile widths. This is the single highest-risk item in the plan, and it is confined to two pages by design.
-- **External links were not fetched.** GitHub, LinkedIn, Scholar, PUCIT, PU directory and every DOI link are referenced from the verified data but were not re-requested during the build (no network access in the build). They were all confirmed during the earlier verification pass recorded in `../FINAL_QA_REPORT.md`.
-- **No Lighthouse, axe or WAVE run.** Contrast values were not re-measured this round; the palette and type scale are the ones from the approved design system. The build does enforce structural accessibility basics (§7).
-- **One browser only.** Chromium. No Firefox, Safari or Edge check.
-- **No real device.** Widths were emulated, not tested on hardware.
-- **No screen-reader session.** ARIA was verified by DOM inspection, not by listening to NVDA/JAWS/VoiceOver.
-- **Meta descriptions:** the build warns below 80 characters and above 320. Several academic sub-page descriptions are dense; all are within range, but three are close to the upper bound and would benefit from tightening if the site is ever audited for SERP truncation.
-- **Google Sites has no meta-description field in every version.** Where it exists, paste the generated description; where it does not, the first paragraph serves as the snippet.
-
----
-
-## 10. Manual verification required before publication
-
-- [ ] Open all **fifteen new pages** at `http://127.0.0.1:8090/` and read them once for tone and factual accuracy. Automated checks cannot catch a sentence that is accurate but reads badly.
-- [ ] Confirm the twelve open content items in `CONTENT_MIGRATION_REPORT.md` §5, especially the mobile number, the office hours/availability wording, and the PMI membership caveat.
-- [ ] Confirm the intended Google Sites address and set `BASE_URL`, then rebuild.
-- [ ] Add a portrait (or accept the monogram) and decide on an `og:image`.
-- [ ] Host the build, then verify the two widget URLs load and are frameable.
-- [ ] Build the Sites pages from `GOOGLE_SITES_IMPLEMENTATION.md`; check the mobile preview after each embed.
-- [ ] Publish, then repeat the checks in `GOOGLE_SITES_PUBLICATION_GUIDE.md` §9 from a signed-out window.
-
----
-
-## 11. Reproducing these results
-
-```bash
-cd multipage-portfolio
-node build.mjs                          # expect exit 0 and "OK — no structural problems detected."
-python -m http.server 8090 --bind 127.0.0.1
-# open http://127.0.0.1:8090/
-```
-
-The build is deterministic: same JSON + same content modules → byte-identical HTML. There is no network access, no hidden state and no dependency to install.
+1. **No Lighthouse / PageSpeed run.** Lighthouse is not installed in this environment and installing a Node audit toolchain into the project was out of scope for a no-dependency static build. The measured proxies above (total weight, per-asset sizes, lazy loading, zero render-blocking beyond one font stylesheet) are evidence, not an audit score.
+2. **No automated accessibility audit.** No axe, pa11y or equivalent.
+3. **No screen-reader test.** No NVDA/JAWS/VoiceOver pass.
+4. **One engine only.** Chromium. Firefox and Safari were not exercised; `aspect-ratio`, `backdrop-filter`, `text-wrap: balance` and CSS `mask-image` all have good current support but were not confirmed there.
+5. **No physical device.** 390 px was emulated by viewport width, not tested on a phone.
+6. **Google Sites iframes not tested live** — the site has not been embedded in Sites, so iframe height and scrolling behaviour inside Sites remain unconfirmed.
+7. **The PDF viewer** was not opened in Acrobat/Preview; the CV was verified at the byte and text-extraction level instead.
+8. **Nothing is deployed.** Every URL check refers to the local server; the GitHub Pages URL still returns 404 because Pages is not enabled.

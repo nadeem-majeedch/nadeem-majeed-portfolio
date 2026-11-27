@@ -7,7 +7,8 @@
    Prose that is not in the JSON is written as framing, not as new claims.
    ========================================================================== */
 
-import { PUBLISH } from './site.mjs';
+import { PUBLISH, LOGOS } from './site.mjs';
+import { CREDLY_BADGES, CREDLY_PROFILE } from './credly.mjs';
 
 const EMAIL = 'nadeem.majeed@pucit.edu.pk';
 
@@ -38,7 +39,7 @@ export default function pages(DATA) {
     navLabel: 'Home',
     layout: 'Full-width hero, then stacked sections. The hero is a two-column layout: text left, portrait right.',
     images:
-      'Portrait, 4:5 aspect ratio, right-hand column of the hero. Use `assets/portrait.jpg` when a photograph exists; until then use the monogram `assets/monogram.svg` on navy. No stock photography.',
+      'The professional portrait (assets/portrait.jpg) sits in a 4:5 frame in the right column of the hero. The original photograph is preserved outside the repository.',
     links: [
       { label: 'Technology & Expertise', href: 'technology.html' },
       { label: 'Projects', href: 'projects.html' },
@@ -49,20 +50,27 @@ export default function pages(DATA) {
       ...(PUBLISH.cv ? [{ label: 'CV (PDF)', href: 'assets/Nadeem-Majeed-CV.pdf' }] : [])
     ],
     blocks: [
+      /* -------------------------------------------------------------- hero */
       {
         k: 'homeHero',
-        eyebrow: 'Associate Professor · Department of Data Science · University of the Punjab',
+        eyebrow: 'Associate Professor · Department of Data Science · PUCIT',
         lines: ['Engr. Dr. Muhammad', 'Nadeem Majeed'],
-        postnominal: 'PhD, PMP',
-        title:
-          'Academic leadership and practical technology expertise in Data Science, Artificial Intelligence, and modern computing.',
-        intro: ID.hero_intro,
+        postnominal: 'PhD · PMP · HEC Approved Supervisor',
+        role: 'Associate Professor | Data Science | Artificial Intelligence | Technology Innovation',
+        intro:
+          'Twenty-four years of university teaching, postgraduate supervision and academic leadership, combined with applied work in artificial intelligence, data science and secure software systems. I help institutions teach, build and govern these technologies — and I publish the material that lets the work be inspected.',
+        caption: {
+          name: 'Engr. Dr. Muhammad Nadeem Majeed',
+          role: 'Department of Data Science · PUCIT'
+        },
         actions: [
-          { label: 'Explore technology expertise', href: 'technology.html', style: 'primary' },
-          { label: 'View technology projects', href: 'projects.html', style: 'ghost' },
+          { label: 'Explore My Expertise', href: 'technology.html', style: 'primary' },
+          { label: 'Technology Projects', href: 'projects.html', style: 'ghost' },
+          { label: 'Research & Publications', href: 'research.html', style: 'ghost' },
           ...(PUBLISH.cv
-            ? [{ label: 'Download CV', href: 'assets/Nadeem-Majeed-CV.pdf', style: 'quiet', download: true }]
-            : [])
+            ? [{ label: 'Download CV', href: 'assets/Nadeem-Majeed-CV.pdf', style: 'ghost', download: true }]
+            : []),
+          { label: "Let's Collaborate", href: 'contact.html', style: 'gold' }
         ],
         standing: ID.standing,
         facts: [
@@ -73,12 +81,43 @@ export default function pages(DATA) {
         stats: P.stats
       },
 
+      /* ------------------------------------------------- professional intro */
       {
         k: 'section',
-        eyebrow: 'Three ways to work with me',
-        h2: 'Academic rigour. Engineering practice. Industry relevance.',
+        tone: 'tint',
+        eyebrow: 'Professional introduction',
+        h2: 'Academic rigour, engineering practice, and the judgement to know which a problem needs.',
+        blocks: [
+          { k: 'prose', items: [P.about.paragraphs[0]] },
+          {
+            k: 'dl',
+            rows: [
+              { k: 'Position', v: `${ID.title}, ${ID.department}` },
+              { k: 'Faculty', v: `${ID.faculty} — ${ID.institution}` },
+              { k: 'Teaching', v: 'Twenty-four years across five institutions, from lecturer to associate professor' },
+              { k: 'Research', v: 'Machine learning, medical imaging, intelligent transportation and AI security' },
+              { k: 'Delivery', v: 'PMP · PRINCE2 Agile · Professional Scrum Master · ITIL 4 Foundation' }
+            ]
+          },
+          { k: 'moreLink', href: 'about.html', label: 'Read the full professional profile' }
+        ],
+        aside: {
+          title: 'Current focus',
+          blocks: [
+            { k: 'ul', items: P.about.focus_areas.slice(0, 5) },
+            { k: 'quote', text: P.about.vision }
+          ]
+        }
+      },
+
+      /* ------------------------------------------------------ three identities */
+      {
+        k: 'section',
+        tone: 'navy',
+        eyebrow: 'Three professional identities',
+        h2: 'One career, read three ways.',
         lede:
-          'The same work described for three different readers: a doctoral committee, an engineering organisation, and a partner deciding whether to invest in a capability.',
+          'A dean, a CTO and a doctoral candidate are looking for different evidence in the same record. Each of these routes leads to the version of the work written for that reader.',
         blocks: [
           {
             k: 'identities',
@@ -109,48 +148,13 @@ export default function pages(DATA) {
         ]
       },
 
+      /* -------------------------------------------------------- expertise */
       {
         k: 'section',
-        tone: 'tint',
-        eyebrow: 'Profile',
-        h2: 'Twenty-four years between the classroom and the system.',
-        blocks: [
-          { k: 'prose', items: [P.about.paragraphs[0], P.about.paragraphs[1]] },
-          { k: 'moreLink', href: 'about.html', label: 'Read the full professional profile' }
-        ]
-      },
-
-      {
-        k: 'section',
-        eyebrow: 'Featured technology projects',
-        h2: 'Work you can open, run and criticise.',
+        eyebrow: 'Featured expertise',
+        h2: 'Five domains, each labelled by the evidence behind it.',
         lede:
-          'A selection from twenty-two public repositories and laboratories. Each entry states what kind of artefact it is — a course, a laboratory, a reference set or an application. None of it is presented as a commercial deployment.',
-        blocks: [
-          { k: 'projects', ids: ['aitopics', 'mlsec', 'lan-share-chat'], detail: false },
-          { k: 'moreLink', href: 'projects.html', label: 'Browse all 22 projects by domain' }
-        ]
-      },
-
-      {
-        k: 'section',
-        tone: 'tint',
-        eyebrow: 'Featured research',
-        h2: 'Peer-reviewed work, recorded as published.',
-        lede:
-          'Recent journal articles and conference papers, with author order preserved as recorded in the CV. The complete list of forty-one records is searchable by title, author, venue, year and type.',
-        blocks: [
-          { k: 'pubCards', limit: 3 },
-          { k: 'moreLink', href: 'research.html', label: 'Search all 41 publications' }
-        ]
-      },
-
-      {
-        k: 'section',
-        eyebrow: 'Core expertise',
-        h2: 'Five domains, labelled by evidence.',
-        lede:
-          'Each area below is supported by teaching, published research or documented project work. The depth labels distinguish practical and applied work from academic familiarity — a distinction that matters more than a list of buzzwords.',
+          'Every area is supported by teaching, published research or inspectable project work. The depth labels distinguish practice from familiarity — a distinction that matters more than a list of technologies.',
         blocks: [
           {
             k: 'cards',
@@ -178,42 +182,113 @@ export default function pages(DATA) {
         ]
       },
 
+      /* --------------------------------------------------------- projects */
+      {
+        k: 'section',
+        tone: 'tint',
+        eyebrow: 'Selected technology projects',
+        h2: 'Work that can be opened, run and criticised.',
+        lede:
+          'A selection from twenty-two public repositories and laboratories. Each entry states what kind of artefact it is — a course, a laboratory, a reference set or an application. None of it is presented as a commercial deployment.',
+        blocks: [
+          { k: 'projects', ids: ['aitopics', 'mlsec', 'lan-share-chat'], detail: false },
+          { k: 'moreLink', href: 'projects.html', label: 'Browse all 22 projects by domain' }
+        ]
+      },
+
+      /* ---------------------------------------------------- publications */
+      {
+        k: 'section',
+        eyebrow: 'Selected research',
+        h2: 'Peer-reviewed work, recorded as published.',
+        lede:
+          'Recent journal articles and conference papers, with author order preserved as recorded in the CV. The complete list of forty-one records is searchable by title, author, venue, year and type.',
+        blocks: [
+          { k: 'pubCards', limit: 3 },
+          { k: 'moreLink', href: 'research.html', label: 'Search all 41 publications' }
+        ]
+      },
+
+      /* --------------------------------------------------- credentials */
+      {
+        k: 'section',
+        tone: 'navy',
+        eyebrow: 'Verified credentials',
+        h2: 'Digital badges, verified by the issuing organisation.',
+        lede:
+          'Twenty-three badges published on Credly, each one linked to its own verification page. The full gallery — with issue dates, issuers and the skills each badge attests — sits on the credentials page.',
+        blocks: [
+          {
+            k: 'badges',
+            items: CREDLY_BADGES,
+            limit: 8,
+            profileUrl: CREDLY_PROFILE,
+            intro:
+              'Badges are issued and hosted by Credly on behalf of the awarding organisation. Verification happens at the source, not on this site.',
+            more: {
+              title: 'All 23 verified credentials, plus CV-recorded certifications',
+              text: 'PMP, PRINCE2 Agile, Professional Scrum Master and ITIL 4 Foundation sit alongside the Coursera and IBM professional certificate badges, professional registrations and institutional training.',
+              href: 'academic/certifications.html',
+              label: 'Open the credentials page'
+            }
+          }
+        ]
+      },
+
+      /* ------------------------------------------------------ affiliation */
+      {
+        k: 'section',
+        tone: 'tint',
+        eyebrow: 'Academic affiliation',
+        h2: 'Where the academic work happens.',
+        lede:
+          'Teaching, supervision and research are carried out at the University of the Punjab, in the Faculty of Computing & Information Technology and its Department of Data Science.',
+        blocks: [
+          {
+            k: 'affiliation',
+            items: [
+              {
+                logo: LOGOS.punjab.src,
+                alt: LOGOS.punjab.alt,
+                width: LOGOS.punjab.width,
+                height: LOGOS.punjab.height,
+                role: 'Institution',
+                name: 'University of the Punjab',
+                body:
+                  'Founded in 1882, the oldest and largest public university in Pakistan. The appointment is as Associate Professor in the Department of Data Science.'
+              },
+              {
+                logo: LOGOS.pucit.src,
+                alt: LOGOS.pucit.alt,
+                plate: LOGOS.pucit.plate,
+                width: LOGOS.pucit.width,
+                height: LOGOS.pucit.height,
+                role: 'Faculty & department',
+                name: 'PUCIT — Faculty of Computing & Information Technology',
+                body:
+                  'Punjab University College of Information Technology, the computing faculty of the University of the Punjab, where the Data Science department is based.'
+              }
+            ],
+            note:
+              'Institutional marks are reproduced from the official university websites and indicate affiliation only. Independent technology projects described on this site are not endorsed by either institution.'
+          },
+          { k: 'moreLink', href: 'academic.html', label: 'Academic profile' }
+        ]
+      },
+
+      /* -------------------------------------------------------- invitation */
       {
         k: 'section',
         blocks: [
           {
             k: 'cta',
-            title: 'Interested in exploring an AI, Data Science, or technology collaboration?',
+            title: 'Interested in an AI, data science or technology collaboration?',
             text: CT.availability,
             actions: [
               { label: 'Start a conversation', href: mailto('Collaboration enquiry'), style: 'gold' },
               { label: 'Collaboration areas', href: 'industry.html', style: 'light' }
             ]
           }
-        ]
-      },
-
-      {
-        k: 'section',
-        tone: 'tint',
-        blocks: [
-          {
-            k: 'dl',
-            rows: [
-              { k: 'Email', v: `<a href="mailto:${EMAIL}">${EMAIL}</a>`, html: true },
-              { k: 'Office', v: CT.phone_office },
-              { k: 'Department', v: `${ID.department}, ${ID.institution}, Lahore` },
-              {
-                k: 'Profiles',
-                v: `<a href="${L.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="${L.github}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="${L.google_scholar}" target="_blank" rel="noopener noreferrer">Google Scholar</a>`,
-                html: true
-              },
-              ...(PUBLISH.cv
-                ? [{ k: 'CV', v: `<a href="assets/Nadeem-Majeed-CV.pdf" download>Download the CV (PDF, dated 19 January 2026)</a>`, html: true }]
-                : [])
-            ]
-          },
-          { k: 'moreLink', href: 'contact.html', label: 'All contact details' }
         ]
       }
     ]
@@ -252,16 +327,19 @@ export default function pages(DATA) {
 
       {
         k: 'section',
-        eyebrow: 'Professional profile',
-        h2: P.about.headline,
-        blocks: [{ k: 'prose', items: P.about.paragraphs }],
-        aside: {
-          title: 'Current focus',
-          blocks: [
-            { k: 'ul', items: P.about.focus_areas },
-            { k: 'quote', text: P.about.vision }
-          ]
-        }
+        blocks: [
+          {
+            k: 'aboutMedia',
+            eyebrow: 'Professional profile',
+            h2: P.about.headline,
+            caption: 'Engr. Dr. Muhammad Nadeem Majeed · Department of Data Science, University of the Punjab',
+            blocks: [
+              { k: 'prose', items: P.about.paragraphs },
+              { k: 'ul', items: P.about.focus_areas },
+              { k: 'quote', text: P.about.vision }
+            ]
+          }
+        ]
       },
 
       {
@@ -349,6 +427,32 @@ export default function pages(DATA) {
               },
               { k: 'Email', v: `<a href="mailto:${EMAIL}">${EMAIL}</a>`, html: true }
             ]
+          },
+          {
+            k: 'affiliation',
+            items: [
+              {
+                logo: LOGOS.punjab.src,
+                alt: LOGOS.punjab.alt,
+                width: LOGOS.punjab.width,
+                height: LOGOS.punjab.height,
+                role: 'Institution',
+                name: 'University of the Punjab',
+                body: 'Established 1882, Lahore. The appointment is as Associate Professor in the Department of Data Science.'
+              },
+              {
+                logo: LOGOS.pucit.src,
+                alt: LOGOS.pucit.alt,
+                plate: LOGOS.pucit.plate,
+                width: LOGOS.pucit.width,
+                height: LOGOS.pucit.height,
+                role: 'Faculty & department',
+                name: 'PUCIT — Faculty of Computing & Information Technology',
+                body: 'Punjab University College of Information Technology, home of the Department of Data Science.'
+              }
+            ],
+            note:
+              'Institutional marks are reproduced from the official university websites and state affiliation only. Independent technology projects are not endorsed by either institution.'
           },
           {
             k: 'notice',
@@ -680,6 +784,7 @@ export default function pages(DATA) {
     blocks: [
       {
         k: 'pageHero',
+        dark: true,
         eyebrow: 'AI & Innovation',
         title: 'Generative AI, agents, and the engineering that makes them trustworthy.',
         lede: P.ai_focus.intro,

@@ -27,8 +27,12 @@
 
 Text extraction of the first page shows it carries, in addition to the professional record:
 
-- a **permanent home address** (a named housing society on Canal Road, Lahore), and
+- a **permanent home address** (house number, housing society and street), and
 - a **mobile number**.
+
+(Phase 5 produced a redacted public copy, `Nadeem_Majeed_Public_CV.pdf`, which removes both; see
+`PUBLIC_CV_REDACTION_REPORT.md`. This review keeps no copy of the values themselves — it is
+committed to the same public repository as the site.)
 
 A PDF at a public URL is:
 

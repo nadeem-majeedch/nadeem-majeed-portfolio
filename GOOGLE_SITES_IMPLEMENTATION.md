@@ -57,18 +57,18 @@ Create these fifteen pages in this order. Indentation is the hierarchy: drag a p
 
 | # | Google Sites page name | Level | Suggested URL path | Sections |
 | --- | --- | --- | --- | --- |
-| 1 | Home | Homepage | `/` | 8 |
+| 1 | Home | Homepage | `/` | 9 |
 | 2 | About | Top level | `/about` | 7 |
 | 3 | Technology & Expertise | Top level | `/technology` | 11 |
 | 4 | Projects | Top level | `/projects` | 5 |
 | 5 | AI & Innovation | Top level | `/ai-innovation` | 5 |
 | 6 | Academic Profile | Top level | `/academic` | 5 |
-| 7 | Education & Qualifications | ↳ under Academic Profile | `/academic/education` | 5 |
+| 7 | Education & Qualifications | ↳ under Academic Profile | `/academic/education` | 6 |
 | 8 | Professional Experience | ↳ under Academic Profile | `/academic/experience` | 5 |
 | 9 | Teaching & Courses | ↳ under Academic Profile | `/academic/teaching` | 5 |
 | 10 | Student Supervision | ↳ under Academic Profile | `/academic/supervision` | 6 |
 | 11 | Academic Leadership | ↳ under Academic Profile | `/academic/leadership` | 5 |
-| 12 | Certifications & Achievements | ↳ under Academic Profile | `/academic/certifications` | 7 |
+| 12 | Certifications & Achievements | ↳ under Academic Profile | `/academic/certifications` | 8 |
 | 13 | Research & Publications | Top level | `/research` | 7 |
 | 14 | Industry Collaboration | Top level | `/industry` | 6 |
 | 15 | Contact | Top level | `/contact` | 4 |
@@ -91,7 +91,7 @@ Create these fifteen pages in this order. Indentation is the hierarchy: drag a p
 | Custom path to type | `(homepage — leave the default path)` |
 | Static reference | https://nadeem-majeedch.github.io/nadeem-majeed-portfolio/index.html |
 | Layout | Full-width hero, then stacked sections. The hero is a two-column layout: text left, portrait right. |
-| Sections on this page | 8 |
+| Sections on this page | 9 |
 
 **Page description (SEO) — paste into Page properties:**
 
@@ -100,13 +100,14 @@ Create these fifteen pages in this order. Indentation is the hierarchy: drag a p
 ### Section sequence
 
 1. Hero (headline, intro, buttons, quick facts)
-2. Academic rigour. Engineering practice. Industry relevance.
-3. Twenty-four years between the classroom and the system.
-4. Work you can open, run and criticise.
-5. Peer-reviewed work, recorded as published.
-6. Five domains, labelled by evidence.
-7. Section
-8. Section
+2. Academic rigour, engineering practice, and the judgement to know which a problem needs.
+3. One career, read three ways.
+4. Five domains, each labelled by the evidence behind it.
+5. Work that can be opened, run and criticised.
+6. Peer-reviewed work, recorded as published.
+7. Digital badges, verified by the issuing organisation.
+8. Where the academic work happens.
+9. Section
 
 > Paste in this order, top to bottom. Each section below follows the same order.
 
@@ -114,8 +115,11 @@ Create these fifteen pages in this order. Indentation is the hierarchy: drag a p
 
 | Button label | Destination | Link type |
 | --- | --- | --- |
-| Explore technology expertise | `technology.html` | Internal page — **Insert → Link → Pages in this site** |
-| View technology projects | `projects.html` | Internal page — **Insert → Link → Pages in this site** |
+| Explore My Expertise | `technology.html` | Internal page — **Insert → Link → Pages in this site** |
+| Technology Projects | `projects.html` | Internal page — **Insert → Link → Pages in this site** |
+| Research & Publications | `research.html` | Internal page — **Insert → Link → Pages in this site** |
+| Download CV | `assets/Nadeem-Majeed-CV.pdf` | File — upload the PDF (Insert → Drive) or link to the file on your host |
+| Let's Collaborate | `contact.html` | Internal page — **Insert → Link → Pages in this site** |
 | Start a conversation | `mailto:nadeem.majeed@pucit.edu.pk?subject=Collaboration%20enquiry` | Email — `mailto:` link |
 | Collaboration areas | `industry.html` | Internal page — **Insert → Link → Pages in this site** |
 
@@ -125,17 +129,17 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
 
 ### Copy
 
-**Hero headline (H1):** Engr. Dr. Muhammad Nadeem Majeed PhD, PMP
+**Hero headline (H1):** Engr. Dr. Muhammad Nadeem Majeed PhD · PMP · HEC Approved Supervisor
 
-**Eyebrow:** Associate Professor · Department of Data Science · University of the Punjab
+**Eyebrow:** Associate Professor · Department of Data Science · PUCIT
 
-**Strapline:** Academic leadership and practical technology expertise in Data Science, Artificial Intelligence, and modern computing.
+**Strapline:** undefined
 
 **Intro paragraph:**
 
-> Associate Professor in the Department of Data Science at the University of the Punjab, Lahore. Over 24 years of university teaching, postgraduate supervision, and academic administration across Pakistan's leading computing institutions — with research and practical work spanning machine learning, applied AI, cybersecurity, and AI security.
+> Twenty-four years of university teaching, postgraduate supervision and academic leadership, combined with applied work in artificial intelligence, data science and secure software systems. I help institutions teach, build and govern these technologies — and I publish the material that lets the work be inspected.
 
-**Buttons:** `Explore technology expertise` → technology.html · `View technology projects` → projects.html
+**Buttons:** `Explore My Expertise` → technology.html · `Technology Projects` → projects.html · `Research & Publications` → research.html · `Download CV` → assets/Nadeem-Majeed-CV.pdf · `Let's Collaborate` → contact.html
 
 **Credential lines (small text under the buttons):**
 
@@ -158,11 +162,29 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
 - **PhD / MPhil / MS** — Supervision (HEC-approved supervisor)
 - **80+** — Undergraduate projects supervised (Across five universities)
 
-### Academic rigour. Engineering practice. Industry relevance.
+### Academic rigour, engineering practice, and the judgement to know which a problem needs.
 
-*Eyebrow:* Three ways to work with me
+*Eyebrow:* Professional introduction
 
-> The same work described for three different readers: a doctoral committee, an engineering organisation, and a partner deciding whether to invest in a capability.
+> Layout: two columns — left sidebar (`Current focus`), right main text.
+
+> I began teaching computer science in 2001 and have spent the years since in university classrooms, research groups, and the less visible work that makes both possible: programme design, admissions, quality assurance, network infrastructure, and the committees that decide how a faculty actually runs.
+
+**Layout:** two-column rows.
+
+| Field | Detail |
+| --- | --- |
+| Position | Associate Professor, Department of Data Science |
+| Faculty | Faculty of Computing & Information Technology — University of the Punjab |
+| Teaching | Twenty-four years across five institutions, from lecturer to associate professor |
+| Research | Machine learning, medical imaging, intelligent transportation and AI security |
+| Delivery | PMP · PRINCE2 Agile · Professional Scrum Master · ITIL 4 Foundation |
+
+### One career, read three ways.
+
+*Eyebrow:* Three professional identities
+
+> A dean, a CTO and a doctoral candidate are looking for different evidence in the same record. Each of these routes leads to the version of the work written for that reader.
 
 **Layout:** three-column layout, one column per identity, each with a link at the bottom.
 
@@ -176,41 +198,11 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
    Tags: AI strategy & adoption · Technical assessment · Corporate training  
    Link: Collaboration areas → industry.html
 
-### Twenty-four years between the classroom and the system.
+### Five domains, each labelled by the evidence behind it.
 
-*Eyebrow:* Profile
+*Eyebrow:* Featured expertise
 
-> I began teaching computer science in 2001 and have spent the years since in university classrooms, research groups, and the less visible work that makes both possible: programme design, admissions, quality assurance, network infrastructure, and the committees that decide how a faculty actually runs.
-
-> My doctoral work at UET Taxila addressed delay- and packet-loss-aware vertical and horizontal handoff algorithms for vehicular ad-hoc networks — a mobility problem that sits at the boundary of networking theory and real deployment constraints. That habit of asking whether a result survives contact with a real system has shaped everything since: medical imaging and recommender systems with collaborators, wireless body-area networks, software change-request mining, and now AI security and the engineering discipline around machine learning systems.
-
-### Work you can open, run and criticise.
-
-*Eyebrow:* Featured technology projects
-
-> A selection from twenty-two public repositories and laboratories. Each entry states what kind of artefact it is — a course, a laboratory, a reference set or an application. None of it is presented as a commercial deployment.
-
-- **Applied AI Engineering (AITopics)** (course) — A self-paced course on training, fine-tuning, evaluating and deploying language, vision, speech, video and agentic AI systems.  
-  Status: All eighteen modules published; 26 notebooks executed end-to-end on CPU. Public site and human student pilot pending (documented in the repository's final audit).  
-  Repository: https://github.com/nadeem-majeedch/AITopics
-- **Machine Learning Security (ML-Sec)** (course) — A lab-driven course on how machine-learning systems fail under adversarial pressure — and how to measure, defend and engineer against that failure.  
-  Status: Levels 1–5 published and runnable: M00–M18, 20 labs with starter code and reference solutions, six project briefs and a 40-hour capstone. Public site not deployed.  
-  Repository: https://github.com/nadeem-majeedch/MLSec
-- **LAN Share Chat** (application) — A cross-device LAN messaging and file-sharing application: discover peers, chat, transfer files and browse shared folders securely within a local network.  
-  Status: Open-source application — active development.  
-  Repository: https://github.com/nadeem-majeedch/LAN-Share-Chat
-
-### Peer-reviewed work, recorded as published.
-
-*Eyebrow:* Featured research
-
-> Recent journal articles and conference papers, with author order preserved as recorded in the CV. The complete list of forty-one records is searchable by title, author, venue, year and type.
-
-### Five domains, labelled by evidence.
-
-*Eyebrow:* Core expertise
-
-> Each area below is supported by teaching, published research or documented project work. The depth labels distinguish practical and applied work from academic familiarity — a distinction that matters more than a list of buzzwords.
+> Every area is supported by teaching, published research or inspectable project work. The depth labels distinguish practice from familiarity — a distinction that matters more than a list of technologies.
 
 **Layout:** 3-column card grid. Each card: heading + body.
 
@@ -227,23 +219,48 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
 6. **Depth labels, not self-assessment scores** *(How to read this)* — “Applied & taught” means the capability is delivered in a course and exercised in practice. “Research & applied” means it is supported by published results. “Certified” means a credential is held and can be verified.
    Link: Full expertise map → technology.html
 
-**Banner (dark background) — H2:** Interested in exploring an AI, Data Science, or technology collaboration?
+### Work that can be opened, run and criticised.
+
+*Eyebrow:* Selected technology projects
+
+> A selection from twenty-two public repositories and laboratories. Each entry states what kind of artefact it is — a course, a laboratory, a reference set or an application. None of it is presented as a commercial deployment.
+
+- **Applied AI Engineering (AITopics)** (course) — A self-paced course on training, fine-tuning, evaluating and deploying language, vision, speech, video and agentic AI systems.  
+  Status: All eighteen modules published; 26 notebooks executed end-to-end on CPU. Public site and human student pilot pending (documented in the repository's final audit).  
+  Repository: https://github.com/nadeem-majeedch/AITopics
+- **Machine Learning Security (ML-Sec)** (course) — A lab-driven course on how machine-learning systems fail under adversarial pressure — and how to measure, defend and engineer against that failure.  
+  Status: Levels 1–5 published and runnable: M00–M18, 20 labs with starter code and reference solutions, six project briefs and a 40-hour capstone. Public site not deployed.  
+  Repository: https://github.com/nadeem-majeedch/MLSec
+- **LAN Share Chat** (application) — A cross-device LAN messaging and file-sharing application: discover peers, chat, transfer files and browse shared folders securely within a local network.  
+  Status: Open-source application — active development.  
+  Repository: https://github.com/nadeem-majeedch/LAN-Share-Chat
+
+### Peer-reviewed work, recorded as published.
+
+*Eyebrow:* Selected research
+
+> Recent journal articles and conference papers, with author order preserved as recorded in the CV. The complete list of forty-one records is searchable by title, author, venue, year and type.
+
+### Digital badges, verified by the issuing organisation.
+
+*Eyebrow:* Verified credentials
+
+> Twenty-three badges published on Credly, each one linked to its own verification page. The full gallery — with issue dates, issuers and the skills each badge attests — sits on the credentials page.
+
+### Where the academic work happens.
+
+*Eyebrow:* Academic affiliation
+
+> Teaching, supervision and research are carried out at the University of the Punjab, in the Faculty of Computing & Information Technology and its Department of Data Science.
+
+**Banner (dark background) — H2:** Interested in an AI, data science or technology collaboration?
 
 > Open to research collaboration, PhD/MPhil co-supervision, curriculum and programme development, corporate training, and technical advisory work.
 
 **Buttons (right side of banner):** `Start a conversation` → mailto:nadeem.majeed@pucit.edu.pk?subject=Collaboration%20enquiry · `Collaboration areas` → industry.html
 
-**Layout:** two-column rows.
 
-| Field | Detail |
-| --- | --- |
-| Email | <a href="mailto:nadeem.majeed@pucit.edu.pk">nadeem.majeed@pucit.edu.pk</a> |
-| Office | +92 42 3529 2946 / 57 (ext. 130) |
-| Department | Department of Data Science, University of the Punjab, Lahore |
-| Profiles | <a href="https://www.linkedin.com/in/nadeemajeedch/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/nadeem-majeedch" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://scholar.google.com/citations?user=dNuFtb4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> |
-
-
-**Images on this page:** Portrait, 4:5 aspect ratio, right-hand column of the hero. Use `assets/portrait.jpg` when a photograph exists; until then use the monogram `assets/monogram.svg` on navy. No stock photography.
+**Images on this page:** The professional portrait (assets/portrait.jpg) sits in a 4:5 frame in the right column of the hero. The original photograph is preserved outside the repository.
 
 **Links on this page:**
 
@@ -253,6 +270,7 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
 - [Research & Publications](research.html)
 - [Industry Collaboration](industry.html)
 - [Contact](contact.html)
+- [CV (PDF)](assets/Nadeem-Majeed-CV.pdf)
 
 ---
 
@@ -276,7 +294,7 @@ One image only: the portrait in the right-hand hero column. Upload `assets/portr
 ### Section sequence
 
 1. Page header — A career spent making advanced computing teachable — and defensible.
-2. Two decades at the intersection of computing education and applied technology.
+2. Section
 3. Three degrees, one direction.
 4. From lecturer in 2001 to associate professor today.
 5. Eight threads, one habit of asking whether it works.
@@ -313,20 +331,6 @@ None — this page is typographic by design. If you want visual separation, use 
 | 24+ | Years in higher education |
 | 41 | Peer-reviewed publications |
 | PhD / MPhil / MS | HEC-approved supervisor |
-
-### Two decades at the intersection of computing education and applied technology.
-
-*Eyebrow:* Professional profile
-
-> Layout: two columns — left sidebar (`Current focus`), right main text.
-
-> I began teaching computer science in 2001 and have spent the years since in university classrooms, research groups, and the less visible work that makes both possible: programme design, admissions, quality assurance, network infrastructure, and the committees that decide how a faculty actually runs.
-
-> My doctoral work at UET Taxila addressed delay- and packet-loss-aware vertical and horizontal handoff algorithms for vehicular ad-hoc networks — a mobility problem that sits at the boundary of networking theory and real deployment constraints. That habit of asking whether a result survives contact with a real system has shaped everything since: medical imaging and recommender systems with collaborators, wireless body-area networks, software change-request mining, and now AI security and the engineering discipline around machine learning systems.
-
-> At the University of the Punjab I teach data science and computer science, coordinate postgraduate studies in the Department of Data Science, chair the Campus Management System Committee and the Course Allocation Committee, and supervise doctoral and MS research. Alongside this I build and maintain open course repositories — MLOps, machine learning security, applied AI engineering, database systems, systems programming, cybersecurity — written so that a student without an instructor in the room can still learn the material and prove they learned it.
-
-> I am most useful to institutions and companies at the point where a technology decision has to be defended: which model, which architecture, which risk, which evidence. That is the same question in a senate committee and in an engineering review, and I have spent twenty-four years answering it in both.
 
 ### Three degrees, one direction.
 
@@ -1038,7 +1042,7 @@ No banner image. White background with the H1 and lede, then the six academic ca
 | Custom path to type | `education` |
 | Static reference | https://nadeem-majeedch.github.io/nadeem-majeed-portfolio/academic/education.html |
 | Layout | Page header, then stacked sections |
-| Sections on this page | 5 |
+| Sections on this page | 6 |
 
 **Page description (SEO) — paste into Page properties:**
 
@@ -1050,7 +1054,8 @@ No banner image. White background with the H1 and lede, then the six academic ca
 2. Three qualifications, in reverse chronological order.
 3. What the PhD addressed, in plain terms.
 4. Formal training after the degrees.
-5. Page footer links
+5. Where the qualifications are now applied.
+6. Page footer links
 
 > Paste in this order, top to bottom. Each section below follows the same order.
 
@@ -1123,6 +1128,10 @@ None — this page is typographic by design. If you want visual separation, use 
 | Cisco Certified Network Associate training | Corvit Systems, Lahore | — | 3 months |
 | Linux Operating System | Corvit Systems, Lahore | — | 3 months |
 | DigiSkills — Freelancing, Creative Writing, SEO, Digital Marketing, Graphic Design, E-Commerce Management | Ministry of IT & Telecom, Pakistan | 2019–2021 | — |
+
+### Where the qualifications are now applied.
+
+*Eyebrow:* Current appointment
 
 **Page footer links:** Academic profile → academic.html · Professional experience → academic/experience.html
 
@@ -1619,21 +1628,22 @@ None — this page is typographic by design. If you want visual separation, use 
 | Custom path to type | `certifications` |
 | Static reference | https://nadeem-majeedch.github.io/nadeem-majeed-portfolio/academic/certifications.html |
 | Layout | Page header, then stacked sections |
-| Sections on this page | 7 |
+| Sections on this page | 8 |
 
 **Page description (SEO) — paste into Page properties:**
 
-> Professional certifications and registrations held by Dr. Muhammad Nadeem Majeed: PMP, PRINCE2 Agile Practitioner, Professional Scrum Master, Lean Six Sigma Green Belt, ITIL, CCNA, JNCIA, Pakistan Engineering Council registration and HEC approved supervisor status.
+> Verified digital credentials of Dr. Muhammad Nadeem Majeed: 23 Credly badges from PMI, PeopleCert, Scrum.org and Coursera, plus PMP, PRINCE2 Agile, Professional Scrum Master, Lean Six Sigma, ITIL, CCNA, JNCIA, PEC registration and HEC approved supervisor status.
 
 ### Section sequence
 
 1. Page header — Certifications & professional development.
-2. Seven credentials, each with an issuing body.
-3. Statutory and national recognition.
-4. Programmes attended as a faculty member.
-5. Coursera coursework, listed as learning.
-6. Why there is no awards section.
-7. Page footer links
+2. Badges issued, hosted and verified by the awarding organisation.
+3. Seven credentials, each with an issuing body.
+4. Statutory and national recognition.
+5. Programmes attended as a faculty member.
+6. Coursera coursework, listed as learning.
+7. Why there is no awards section.
+8. Page footer links
 
 > Paste in this order, top to bottom. Each section below follows the same order.
 
@@ -1649,15 +1659,21 @@ None — this page is typographic by design. If you want visual separation, use 
 
 **Subtitle (intro paragraph):**
 
-> Project management, service management, networking and continuous technical development — the reason programme coordination and technical delivery are described in the same breath.
+> Verified digital badges, professional certifications, statutory registration and continuous technical development — the reason programme coordination and technical delivery are described in the same breath.
 
 **Right-hand summary (use a 3-row, 2-column layout):**
 
 | Value | Label |
 | --- | --- |
+| 23 | Verified Credly badges |
 | 7 | Professional certifications |
-| 2 | Registrations |
-| 7 | Institutional training programmes |
+| 2 | Statutory registrations |
+
+### Badges issued, hosted and verified by the awarding organisation.
+
+*Eyebrow:* Verified digital credentials
+
+> Every credential below is a public badge on Credly. The artwork is the issuer’s own; the dates and skills are taken from the badge record; the verification link opens the credential at its source rather than on this site.
 
 ### Seven credentials, each with an issuing body.
 
@@ -1896,7 +1912,7 @@ Suggested height: **1400 px** desktop / **1600 px** mobile. The widget holds all
 
 | Field | Detail |
 | --- | --- |
-| Profiles | <a href="https://scholar.google.com/citations?user=dNuFtb4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> · <a href="https://pucit.edu.pk/department-of-data-science" target="_blank" rel="noopener noreferrer">Department profile</a> |
+| Profiles | <a href="https://scholar.google.com/citations?user=dNuFtb4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> · <a href="https://pucit.edu.pk/department-of-data-science" target="_blank" rel="noopener noreferrer">Department profile</a> · <a href="assets/Nadeem-Majeed-CV.pdf" download>Full list in the CV (PDF)</a> |
 
 ### Funded projects and international collaboration.
 
@@ -1957,6 +1973,7 @@ Suggested height: **1400 px** desktop / **1600 px** mobile. The widget holds all
 **Links on this page:**
 
 - [Google Scholar](https://scholar.google.com/citations?user=dNuFtb4AAAAJ)
+- [CV (PDF)](assets/Nadeem-Majeed-CV.pdf)
 - [Funded research projects](projects.html#funded)
 
 ---
@@ -2113,6 +2130,7 @@ None — this page is typographic by design. If you want visual separation, use 
 | Button label | Destination | Link type |
 | --- | --- | --- |
 | Email me | `mailto:nadeem.majeed@pucit.edu.pk?subject=Enquiry%20from%20the%20portfolio%20site` | Email — `mailto:` link |
+| Download CV (PDF) | `assets/Nadeem-Majeed-CV.pdf` | File — upload the PDF (Insert → Drive) or link to the file on your host |
 | Email nadeem.majeed@pucit.edu.pk | `mailto:nadeem.majeed@pucit.edu.pk?subject=Enquiry%20from%20the%20portfolio%20site` | Email — `mailto:` link |
 
 ### Banner and imagery
@@ -2129,7 +2147,7 @@ No banner image. The closing dark band (`#0B1A2F`) carries the call to action; e
 
 > Email is the fastest route and is checked most reliably. For research collaboration, include the problem you are working on and the timeline you have in mind.
 
-**Buttons:** `Email me` → mailto:nadeem.majeed@pucit.edu.pk?subject=Enquiry%20from%20the%20portfolio%20site
+**Buttons:** `Email me` → mailto:nadeem.majeed@pucit.edu.pk?subject=Enquiry%20from%20the%20portfolio%20site · `Download CV (PDF)` → assets/Nadeem-Majeed-CV.pdf
 
 ### Department of Data Science, University of the Punjab.
 
@@ -2146,6 +2164,7 @@ No banner image. The closing dark band (`#0B1A2F`) carries the call to action; e
 | Department | Department of Data Science, Faculty of Computing & Information Technology |
 | Institution | University of the Punjab (PUCIT), Quaid-i-Azam Campus, Lahore |
 | Address | Department of Data Science, Faculty of Computing & Information Technology, University of the Punjab, Samsani Road, Quaid-i-Azam Campus, Lahore, Punjab, Pakistan. |
+| CV | <a href="assets/Nadeem-Majeed-CV.pdf" download>Download the CV (PDF, dated 19 January 2026)</a> |
 
 **Callout / text box:** These details are reproduced from the CV. The University of the Punjab faculty directory lists a different departmental telephone number; both are recorded in the content audit and the CV value is used here.
 
@@ -2167,6 +2186,8 @@ No banner image. The closing dark band (`#0B1A2F`) carries the call to action; e
    Link: pucit.edu.pk → https://pucit.edu.pk/department-of-data-science
 5. **University directory** *(Institution)* — Faculty entry at the University of the Punjab.
    Link: pu.edu.pk → https://pu.edu.pk/faculty/description/2305/Dr-Nadeem-Majeed.html
+6. **Curriculum vitae** *(Document)* — PDF copy of the CV dated 19 January 2026.
+   Link: Download PDF → assets/Nadeem-Majeed-CV.pdf
 
 **Banner (dark background) — H2:** One email is enough to start.
 

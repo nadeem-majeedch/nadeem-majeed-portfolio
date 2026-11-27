@@ -1,10 +1,11 @@
 # Build inputs that live outside this folder (parent: the five JSON files and
 # the original CV) are never part of the repository.
 
-# The CV PDF carries a permanent home address and a mobile number. It is not
-# published unless content/site.mjs sets PUBLISH.cv = true, and even then it
-# must be committed deliberately with: git add -f assets/Nadeem-Majeed-CV.pdf
-assets/Nadeem-Majeed-CV.pdf
+# The original CV is NOT in this repository and must never be added to it.
+# assets/Nadeem-Majeed-CV.pdf is the separately redacted public CV
+# (Nadeem_Majeed_Public_CV.pdf): home address, personal mobile, personal email
+# and referees' mobile numbers removed. It is published when
+# content/site.mjs sets PUBLISH.cv = true, which it currently does.
 
 # The deployment package in docs/ IS committed, because GitHub Pages serves it
 # from the main branch. Rebuild it with: node build.mjs && node package.mjs
